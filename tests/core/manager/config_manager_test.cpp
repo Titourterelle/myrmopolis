@@ -9,13 +9,16 @@ class ConfigManagerTest : public ::testing::Test {
         ConfigManagerTest() = default;
 
         // Test File Paths
-        const std::string minimal_file{"minimal_config_test.json"};
+        const std::string minimal_file{"res/minimal_config_test.json"};
+        const std::string full_file{"res/full_config_test.json"};
 
         // Config Managers
         const myrmo::ConfigManager minimal_config_manager{minimal_file};
+        const myrmo::ConfigManager full_config_manager{full_file};
 
         // Settings
         const myrmo::SimulationSettings default_settings = minimal_config_manager.getSimulationSettings();
+        const myrmo::SimulationSettings full_settings = full_config_manager.getSimulationSettings();
 };
 
 
