@@ -17,6 +17,7 @@ set(CORE_SRC
         ${PROJECT_SOURCE_DIR}/src/core/environment/land_tile.cpp
         ${PROJECT_SOURCE_DIR}/src/core/environment/tile.cpp
         ${PROJECT_SOURCE_DIR}/src/core/manager/config_manager.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/manager/json_struct_constructor.cpp
         ${PROJECT_SOURCE_DIR}/src/core/simulation/map_generator.cpp
         ${PROJECT_SOURCE_DIR}/src/core/simulation/simulation.cpp
 )
