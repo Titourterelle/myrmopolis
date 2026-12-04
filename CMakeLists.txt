@@ -48,8 +48,8 @@ FetchContent_MakeAvailable(SFML)
 
 add_library(${RENDER_LIB_NAME} ${RENDER_SRC})
 
-target_link_libraries(${RENDER_LIB_NAME} PRIVATE ${CORE_NAME})
-target_link_libraries(${RENDER_LIB_NAME} PRIVATE SFML::Graphics)
+target_link_libraries(${RENDER_LIB_NAME} PUBLIC ${CORE_NAME})
+target_link_libraries(${RENDER_LIB_NAME} PUBLIC SFML::Graphics)
 
 # Exe RENDER
 add_executable(${RENDER_NAME} src/render/main.cpp)
