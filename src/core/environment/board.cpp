@@ -164,12 +164,11 @@ void Board::createTiles() noexcept {
 }
 
 void Board::initColonies() noexcept {
-    for (const auto& [name, initial_number_of_ants] : board_settings_.colonies) {
+    for (const auto& colony_settings : board_settings_.colonies) {
         colonies_.push_back(
             std::make_unique<Colony>(
-                name, *this,
-                *starting_anthills_.at(name),
-                initial_number_of_ants
+                colony_settings, *this,
+                *starting_anthills_.at(colony_settings.name)
                 ));
     }
 }

@@ -7,17 +7,17 @@
 namespace myrmo {
 // Public
 
-Colony::Colony(std::string name, const Board& board, AnthillTile& initialAnthill, const unsigned int initial_number_of_ants) :
-    name_(std::move(name)),
+Colony::Colony(const ColonySettings& settings, const Board& board, AnthillTile& initialAnthill) :
+    name_(settings.name),
     board_(&board)
 {
     anthills_.push_back(&initialAnthill);
     
-    if (initial_number_of_ants == 0) {
+    if (settings.initial_number_of_ants == 0) {
         throw std::runtime_error("The initial number of ants is invalid");
     }
     
-    addAnts(initial_number_of_ants);
+    addAnts(settings.initial_number_of_ants);
 }
 
 void Colony::step() const noexcept {

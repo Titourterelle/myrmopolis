@@ -17,6 +17,7 @@ set(CORE_SRC
         ${PROJECT_SOURCE_DIR}/src/core/environment/land_tile.cpp
         ${PROJECT_SOURCE_DIR}/src/core/environment/tile.cpp
         ${PROJECT_SOURCE_DIR}/src/core/manager/config_manager.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/manager/json_struct_constructor.cpp
         ${PROJECT_SOURCE_DIR}/src/core/simulation/map_generator.cpp
         ${PROJECT_SOURCE_DIR}/src/core/simulation/simulation.cpp
 )
@@ -48,8 +49,8 @@ FetchContent_MakeAvailable(SFML)
 
 add_library(${RENDER_LIB_NAME} ${RENDER_SRC})
 
-target_link_libraries(${RENDER_LIB_NAME} PRIVATE ${CORE_NAME})
-target_link_libraries(${RENDER_LIB_NAME} PRIVATE SFML::Graphics)
+target_link_libraries(${RENDER_LIB_NAME} PUBLIC ${CORE_NAME})
+target_link_libraries(${RENDER_LIB_NAME} PUBLIC SFML::Graphics)
 
 # Exe RENDER
 add_executable(${RENDER_NAME} src/render/main.cpp)
