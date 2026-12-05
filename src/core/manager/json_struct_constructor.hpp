@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <vector>
 
 namespace myrmo {
@@ -19,6 +20,10 @@ class JsonStructCreator {
     private:
         void createComponents() noexcept;
         void linkComponents() noexcept;
+
+        template <typename S, typename T>
+        void addField(std::string path, T S::* member, const std::type_identity_t<std::optional<T>>& default_value = std::nullopt) noexcept;
+        void addSection(std::string path, const SectionType& type) noexcept;
 
         std::vector<std::unique_ptr<Component>> all_fields; // /!\ This vector must only contain Fields
         std::vector<std::unique_ptr<Section>> all_sections;

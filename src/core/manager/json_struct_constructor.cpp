@@ -58,7 +58,10 @@ struct JsonStructCreator::Field : Component {
 
 
 JsonStructCreator::JsonStructCreator() {
-    root_section_ = std::make_unique<Section>(Section{"simulation", SectionType::Dict});
+    root_section_ = std::make_unique<Section>(Section{"/", SectionType::Dict});
+
+    all_fields.clear();
+    all_sections.clear();
 
     createComponents();
     linkComponents();
@@ -72,11 +75,35 @@ std::shared_ptr<const JsonStructCreator::Section> JsonStructCreator::getRootSect
 // Private
 
 void JsonStructCreator::createComponents() noexcept {
+    // You can modify the expected configuration file for the simulation here
 
+    addSection("/simulation", SectionType::Dict);
+    addSection("/simulation/board", SectionType::Dict);
+    addSection("/simulation/colonies", SectionType::List);
+
+
+    addField("/simulation/number-of-boards", &SimulationSettings::number_of_boards, 1);
+
+    addField("/simulation/board/row", &BoardSettings::row);
+    addField("/simulation/board/column", &BoardSettings::column);
+    addField("/simulation/board/seed", &BoardSettings::seed);
+    addField("/simulation/board/food-abundance", &BoardSettings::food_abundance, 0.25);
+
+    addField("/simulation/colonies/name", &ColonySettings::name, "");
+    addField("/simulation/colonies/initial-ants", &ColonySettings::initial_number_of_ants, 20);
 }
 
 void JsonStructCreator::linkComponents() noexcept {
+    // TODO: Create the tree with every component
+}
 
+template<typename S, typename T>
+void JsonStructCreator::addField(std::string path, T S::* member, const std::type_identity_t<std::optional<T>>& default_value) noexcept {
+    all_fields.push_back(std::make_unique<Field<S, T>>(std::move(path), member, default_value));
+}
+
+void JsonStructCreator::addSection(std::string path, const SectionType& type) noexcept {
+    all_sections.push_back(std::make_unique<Section>(std::move(path), type));
 }
 
 }
