@@ -21,11 +21,14 @@ struct JsonStructCreator::Component {
     std::string path;
     std::string name;
 
-    explicit Component(std::string path) noexcept : path(std::move(path)) {
-        assert(path.back() != '/');
-        if (const std::size_t found = path.rfind('/'); found != std::string::npos) {
-            name = path.substr(found + 1);
-        }
+    explicit Component(const std::string& full_name) noexcept {
+        const std::size_t found = full_name.rfind('/');
+
+        assert(full_name.back() != '/');
+        assert(found != std::string::npos);
+
+        name = full_name.substr(found + 1);
+        path = full_name.substr(0, found);
     }
     virtual ~Component();
 
@@ -36,8 +39,8 @@ struct JsonStructCreator::Section : Component {
     std::vector<std::unique_ptr<Component>> childs;
     SectionType type;
 
-    Section(std::string path, const SectionType type) noexcept :
-    Component(std::move(path)),
+    Section(const std::string& full_name, const SectionType type) noexcept :
+    Component(full_name),
     type(type) {}
 
     void addChild(const Component& child) noexcept {
@@ -50,8 +53,8 @@ struct JsonStructCreator::Field : Component {
     T S::* setting_member;
     std::optional<T> default_value = std::nullopt;
 
-    Field(std::string path, T S::* member, std::optional<T> default_value = std::nullopt) noexcept :
-    Component(std::move(path)),
+    Field(const std::string& full_name, T S::* member, std::optional<T> default_value = std::nullopt) noexcept :
+    Component(full_name),
     setting_member(member),
     default_value(default_value) {}
 };
@@ -98,12 +101,12 @@ void JsonStructCreator::linkComponents() noexcept {
 }
 
 template<typename S, typename T>
-void JsonStructCreator::addField(std::string path, T S::* member, const std::type_identity_t<std::optional<T>>& default_value) noexcept {
-    all_fields.push_back(std::make_unique<Field<S, T>>(std::move(path), member, default_value));
+void JsonStructCreator::addField(const std::string& full_name, T S::* member, const std::type_identity_t<std::optional<T>>& default_value) noexcept {
+    all_fields.push_back(std::make_unique<Field<S, T>>(full_name, member, default_value));
 }
 
-void JsonStructCreator::addSection(std::string path, const SectionType& type) noexcept {
-    all_sections.push_back(std::make_unique<Section>(std::move(path), type));
+void JsonStructCreator::addSection(const std::string& full_name, const SectionType& type) noexcept {
+    all_sections.push_back(std::make_unique<Section>(full_name, type));
 }
 
 }
