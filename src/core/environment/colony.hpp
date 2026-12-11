@@ -2,6 +2,7 @@
 
 #include "ant.hpp"
 #include "anthill_tile.hpp"
+#include "settings.hpp"
 
 #include <memory>
 #include <vector>
@@ -12,7 +13,7 @@ class Board;
 
 class Colony {
     public:
-        explicit Colony(std::string name, const Board& board, AnthillTile& initialAnthill, unsigned int initial_number_of_ants);
+        explicit Colony(const ColonySettings& settings, const Board& board, AnthillTile& initialAnthill);
 
         void step() const noexcept;
         

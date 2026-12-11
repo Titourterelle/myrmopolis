@@ -29,7 +29,7 @@ struct ConfigManager::Impl {
 ConfigManager::ConfigManager(const std::string& filename) : impl_(std::make_unique<Impl>(filename)) {
     impl_->config_stream_.open(impl_->config_filename_);
     if (!impl_->config_stream_) {
-        throw std::runtime_error("Cannot open the config file");
+        throw std::runtime_error("Cannot open the configuration file");
     }
     impl_->importSettings();
 }
